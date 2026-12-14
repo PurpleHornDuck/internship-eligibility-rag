@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Noticewise • Internship Eligibility Assistant</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" hidden>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-9v.5" />
+      </symbol>
+      <symbol id="paper" viewBox="0 0 24 24">
+        <path
+          d="M5 4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 2v6h5M9 12h6m-6 4h4"
+        />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </symbol>
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M7 6h11v11" />
+      </symbol>
+      <symbol id="upload" viewBox="0 0 24 24">
+        <path d="M12 15V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5" />
+      </symbol>
+      <symbol id="duplicate" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M4 16a2 2 0 0 1-1-2V5q0-2 2-2h9q2 0 2 2" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m5 12 5 5 9-10" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12m0-12L6 18" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap">
+        <nav>
+          <div class="brand">
+            <img
+              src="/assets/mark.svg"
+              alt=""
+              width="33"
+              height="33"
+            />Noticewise
+          </div>
+          <div class="nav-actions">
+            <button class="help" id="help">
+              <svg><use href="#info" /></svg>How it works
+            </button>
+            <div class="switch" aria-label="Answer mode" role="group">
+              <button id="baseline" aria-pressed="true">TF-IDF</button>
+              <button id="neural" aria-pressed="false">Neural RAG</button>
+            </div>
+          </div>
+        </nav>
+        <div class="hero">
+          <div>
+            <div class="eyebrow">Internship eligibility assistant</div>
+            <h1>Ask your <em>notice.</em></h1>
+            <p>
+              Check eligibility, stipends and deadlines against the original
+              PDF.
+            </p>
+          </div>
+          <img class="art" src="/assets/papers.svg" alt="" />
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <aside>
+        <div class="row">
+          <h2>Notices</h2>
+          <span id="count"></span>
+        </div>
+        <div id="list" role="group" aria-label="Choose a notice"></div>
+        <input hidden id="file" type="file" accept=".pdf,application/pdf" />
+        <button id="add">
+          <svg><use href="#upload" /></svg>Upload PDF
+        </button>
+        <div class="hint">Text-based PDF · Up to 5 MB</div>
+        <p id="upload-status" role="status"></p>
+      </aside>
+      <section>
+        <div class="row">
+          <h2>Ask a question</h2>
+          <a id="view" target="_blank" rel="noopener"
+            >View PDF<svg><use href="#out" /></svg
+          ></a>
+        </div>
+        <form id="form">
+          <input
+            id="question"
+            required
+            maxlength="300"
+            aria-label="Question about the selected notice"
+            placeholder="What would you like to know?"
+            value="Can final-year students apply?"
+          />
+          <button type="submit" id="ask">
+            Ask <svg><use href="#arrow" /></svg>
+          </button>
+        </form>
+        <div class="chips" role="group" aria-label="Example questions">
+          <button data-q="Can final-year students apply?">Eligibility</button>
+          <button data-q="What is the monthly stipend?">Stipend</button>
+          <button data-q="What is the application deadline?">Deadline</button>
+          <button data-q="What skills are required?">Skills</button>
+          <button data-q="Is housing provided?">Housing</button>
+        </div>
+        <div id="status" role="status"></div>
+        <article hidden id="result" aria-live="polite">
+          <div class="row">
+            <div class="eyebrow" id="label">Answer</div>
+            <button id="copy" aria-label="Copy answer and citation">
+              <svg><use href="#duplicate" /></svg><span>Copy</span>
+            </button>
+          </div>
+          <p id="answer"></p>
+          <div id="source">
+            <div class="row">
+              <span class="source-label"
+                ><svg><use href="#paper" /></svg>Source passage</span
+              >
+              <a id="cite" target="_blank" rel="noopener"
+                ><span></span><svg><use href="#out" /></svg
+              ></a>
+            </div>
+            <blockquote></blockquote>
+          </div>
+          <p id="method"></p>
+        </article>
+      </section>
+    </main>
+    <footer class="wrap">
+      The three sample notices are fictional. Check the original notice before
+      applying.
+    </footer>
+    <dialog id="guide">
+      <div class="row">
+        <h2 id="guide-title">How it works</h2>
+        <button aria-label="Close" id="dismiss">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="setup" hidden>
+        <p>
+          Stop the app. In the project folder, run the command below to add the
+          neural packages. Then start the app again.
+        </p>
+        <code
+          >.venv\Scripts\python -m pip install -r requirements-neural.txt</code
+        >
+        <p>
+          The first neural question downloads MiniLM and FLAN-T5. This can take
+          a few minutes.
+        </p>
+      </div>
+      <div id="explain">
+        <p>
+          Choose one sample or upload a notice. Ask about one requirement at a
+          time. Click the page reference to check the evidence.
+        </p>
+        <p>
+          <b>TF-IDF</b> ranks passages by matching words and phrases. It quotes
+          the best match and checks simple final-year eligibility rules.
+        </p>
+        <p>
+          <b>Neural RAG</b> finds a passage using MiniLM and FAISS. FLAN-T5
+          proposes an answer. If a check fails, the assistant shows the source
+          wording or a rule-based answer.
+        </p>
+        <p>
+          “Not stated” means the search did not find enough evidence. Scans need
+          OCR, and tables or conditions on separate pages can be missed.
+        </p>
+        <p>
+          Your file goes to the local Python app for each search. The app keeps
+          no upload history. Reload the page to clear the selection.
+        </p>
+      </div>
+    </dialog>
+    <template id="item">
+      <button class="doc">
+        <span class="icon"
+          ><svg><use href="#paper" /></svg></span
+        ><span class="doc-text"><strong></strong><small></small></span
+        ><span class="selected"
+          ><svg><use href="#check" /></svg
+        ></span>
+      </button>
+    </template>
+  </body>
+</html>
